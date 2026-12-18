@@ -1,0 +1,17 @@
+{
+  "$comment": "What each speech provider does with the shared Voice & AI settings. Settings shows or hides rows from this file (src/core/providers.js); the Rust test stt_stream::caps_drift_tests checks every entry against what the app really sends. vocabulary: how the term list is sent, or null when it is not sent. vocabularyModels: the model prefix the vocabulary needs, when only some models take it. twoPass: the two-pass language check can change the result. endpointProfile: the Dictation/Live choice changes the request.",
+  "stt": {
+    "groq": { "vocabulary": "prompt", "twoPass": true, "endpointProfile": false },
+    "openai": { "vocabulary": "prompt", "twoPass": true, "endpointProfile": false },
+    "openrouter": { "vocabulary": null, "twoPass": true, "endpointProfile": false },
+    "mistral": { "vocabulary": "context_bias", "twoPass": false, "endpointProfile": false },
+    "cohere": { "vocabulary": null, "twoPass": false, "endpointProfile": false },
+    "soniox": { "vocabulary": "context", "twoPass": false, "endpointProfile": true },
+    "deepgram": { "vocabulary": "keyterms", "vocabularyModels": "nova-3", "twoPass": false, "endpointProfile": true },
+    "openai-realtime": { "vocabulary": "keywords", "vocabularyModels": "gpt-live-transcribe", "twoPass": false, "endpointProfile": false },
+    "elevenlabs": { "vocabulary": "keyterms", "twoPass": false, "endpointProfile": false },
+    "assemblyai": { "vocabulary": "keyterms", "twoPass": false, "endpointProfile": false },
+    "speechmatics": { "vocabulary": "additional_vocab", "twoPass": false, "endpointProfile": true },
+    "custom": { "vocabulary": "prompt", "twoPass": true, "endpointProfile": false }
+  }
+}

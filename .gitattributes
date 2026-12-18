@@ -1,0 +1,11 @@
+# Text files are stored and checked out with LF line endings.
+* text=auto eol=lf
+
+# Binary assets.
+*.png binary
+*.ico binary
+*.woff2 binary
+
+# Generated lockfiles: collapse in diffs.
+package-lock.json -diff linguist-generated
+Cargo.lock -diff linguist-generated

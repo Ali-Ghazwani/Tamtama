@@ -1,0 +1,44 @@
+/* Context Menus */
+.menu{
+  min-width:232px;padding:4px;border-radius:var(--r-md);
+  background:var(--surface-2);border:1px solid var(--line-2);box-shadow:var(--shadow);
+  font-size:var(--fs-sm);color:var(--text);user-select:none;
+}
+.menu.pop{position:fixed;z-index:50}
+.menu .hd{padding:6px 10px 4px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+[dir="rtl"] .menu .hd{letter-spacing:0;text-transform:none}
+.menu .sep{height:1px;background:var(--line);margin:4px 6px}
+.mi{
+  display:flex;align-items:center;gap:10px;width:100%;height:32px;padding-inline:10px 8px;border-radius:7px;
+  color:var(--text);text-align:start;transition:background var(--t);
+  cursor:pointer;border:0;background:none;
+}
+.mi:hover,.mi:focus-visible{background:var(--surface-3)}
+.mi .icon{width:16px;height:16px;color:var(--text-2)}
+/* F16-50: min-width:0 lets the label shrink inside the fixed 240px window
+   (flex:1 alone cannot go below min-content), so the shortcut badge stops
+   clipping the tail of "recording"; the ellipsis keeps the text readable. */
+.mi .lab{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.mi .sc{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--text-3);direction:ltr;unicode-bidi:isolate}
+.mi[aria-disabled="true"]{color:var(--text-3);pointer-events:none}
+.mi[aria-disabled="true"] .icon{color:var(--text-3)}
+.mi.danger{color:var(--rec)}.mi.danger .icon{color:var(--rec)}
+.mi[role="menuitemradio"] .dot{width:16px;height:16px;display:grid;place-items:center;color:var(--accent)}
+.mi[role="menuitemradio"] .dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:0}
+.mi[role="menuitemradio"][aria-checked="true"] .dot::before{opacity:1}
+.mi[role="menuitemradio"][aria-checked="true"] .lab{color:var(--text)}
+[dir="rtl"] .mi{text-align:right}
+
+/* For menu window body */
+body.menu-body{
+  background:transparent !important;
+  margin:0;
+  padding:4px;
+  overflow:hidden;
+  box-sizing:border-box;
+  user-select:none;
+  -webkit-user-select:none;
+}
+
+/* Edit and panel menus are narrower than the widget/tray menu in the spec. */
+.menu.menu-narrow{min-width:200px}

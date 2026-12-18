@@ -1,0 +1,20 @@
+# Code owners for Tamtama
+
+# Sole-maintainer project: every path maps to @Ali-Ghazwani, the same account
+# that owns the remote. The per-path rows below exist to make the
+# security-sensitive surfaces explicit when a second maintainer or
+# branch-protection reviews are ever introduced -- until then they grant no
+# additional review.
+* @Ali-Ghazwani
+
+# Security-sensitive surfaces (explicit for the day reviews exist).
+/src-tauri/src/window/    @Ali-Ghazwani
+/src-tauri/src/config.rs  @Ali-Ghazwani
+/src-tauri/src/config/    @Ali-Ghazwani
+/src-tauri/src/ai.rs      @Ali-Ghazwani
+/src-tauri/src/ai/        @Ali-Ghazwani
+/src-tauri/src/voice.rs   @Ali-Ghazwani
+/src-tauri/src/voice/     @Ali-Ghazwani
+/src-tauri/src/stt_stream/ @Ali-Ghazwani
+/src-tauri/capabilities/  @Ali-Ghazwani
+/src/                     @Ali-Ghazwani

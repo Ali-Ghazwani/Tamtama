@@ -1,0 +1,160 @@
+:root{
+  --font-ui: "IBM Plex Sans Arabic","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  --font-mono: "IBM Plex Mono","IBM Plex Sans Arabic","Cascadia Mono",Consolas,monospace;
+
+  --r-sm: 6px;  --r-md: 10px;  --r-lg: 14px;  --r-pill: 999px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+
+  --fs-xs: 11px; --fs-sm: 12.5px; --fs-md: 14px; --fs-lg: 16px; --fs-xl: 20px; --fs-2xl: 26px;
+
+  --rail-w: 224px;
+  --content-w: 800px;
+  --t: 140ms cubic-bezier(.2,.7,.2,1);
+
+  /* Default theme fallback variables (Dark) */
+  --bg:        #0e1014;
+  --surface:   #15181e;
+  --surface-2: #1b1f27;
+  --surface-3: #222732;
+  --line:      #262b34;
+  --line-2:    #343a47;
+  /* R-19: form-control edges and the switch track; 3:1 on every surface. */
+  --control-border: #6b7383;
+  --text:      #e8eaee;
+  --text-2:    #9aa1ad;
+  --text-3:   #8a92a0;
+  --accent:    #e4a43a;
+  --accent-ink:#1a1305;
+  --accent-text: #e4a43a;
+  --accent-soft: rgba(228,164,58,.14);
+  --ok:        #3fc38a;
+  --ok-soft:   rgba(63,195,138,.14);
+  --rec:       #ef5a4e;
+  --rec-soft:  rgba(239,90,78,.16);
+  --warn:      #d29922;
+  --warn-soft: rgba(210,153,34,.16);
+  --focus:     #7aa2ff;
+  --shadow:    0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.35);
+  --desktop:   radial-gradient(1200px 500px at 30% 0%,#2a3447 0%,#141821 55%,#0b0d12 100%);
+  --mic-amber: #e3a63f;
+  --mic-icon-dark: #181410;
+}
+
+/* R-18: the Interface size is the webview's own page zoom, set in Rust
+   (`window::apply_main_zoom`). CSS `zoom` scaled the drawing but not the
+   layout viewport, so the media queries below never saw the smaller page. */
+
+html[lang="ar"]{--font-ui:"IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif}
+/* The specification names Google Sans Flex here. It is not redistributable for
+   self-hosting and no face or file for it exists in this repo, so the token
+   resolved to Segoe UI on every English render -- a silent fallback no test can
+   see. IBM Plex Sans Arabic carries full Latin coverage at 400/500/600/700 and
+   is already bundled, so the English UI now gets real typography from the same
+   superfamily as the Arabic UI. Restore the original stack only alongside actual
+   Google Sans Flex font files. */
+html[lang="en"]{--font-ui:"IBM Plex Sans Arabic","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+
+/* RTL: disable letter-spacing and uppercase on Arabic text */
+html[lang="ar"] .group-title h2,
+html[lang="ar"] .menu .hd,
+[dir="rtl"] .group-title h2,
+[dir="rtl"] .menu .hd,
+[dir="rtl"] .window .titlebar .brand,
+[dir="rtl"] .kbd {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* 4.6: negative tracking pulls Arabic letters apart at their joins. */
+.page-head h1:lang(ar),
+.mono:lang(ar),
+.logo b:lang(ar) {
+  letter-spacing: 0;
+}
+
+/* Keep kbd key sequence order consistent in RTL */
+.kbd, [dir="rtl"] .kbd {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--r-sm);
+}
+
+[data-theme="dark"]{
+  --bg:        #0e1014;
+  --surface:   #15181e;
+  --surface-2: #1b1f27;
+  --surface-3: #222732;
+  --line:      #262b34;
+  --line-2:    #343a47;
+  /* R-19: form-control edges and the switch track; 3:1 on every surface. */
+  --control-border: #6b7383;
+  --text:      #e8eaee;
+  --text-2:    #9aa1ad;
+  --text-3:   #8a92a0;
+  --accent:    #e4a43a;
+  --accent-ink:#1a1305;
+  --accent-text: #e4a43a;
+  --accent-soft: rgba(228,164,58,.14);
+  --ok:        #3fc38a;
+  --ok-soft:   rgba(63,195,138,.14);
+  --rec:       #ef5a4e;
+  --rec-soft:  rgba(239,90,78,.16);
+  --warn:      #d29922;
+  --warn-soft: rgba(210,153,34,.16);
+  --focus:     #7aa2ff;
+  --shadow:    0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.35);
+  --desktop:   radial-gradient(1200px 500px at 30% 0%,#2a3447 0%,#141821 55%,#0b0d12 100%);
+}
+
+[data-theme="light"]{
+  --bg:        #f3f4f6;
+  --surface:   #ffffff;
+  --surface-2: #f7f8fa;
+  --surface-3: #eef0f3;
+  --line:      #e3e6eb;
+  --line-2:    #cfd4dc;
+  --control-border: #7c8593;
+  --text:      #171a20;
+  --text-2:    #5b6270;
+  /* F16-60: darkened from #6b727e, which measured 4.24:1 on the hover
+     surface and 4.40:1 on --bg (both under AA); this clears 4.5:1 on every
+     surface --text-3 sits on. */
+  --text-3:   #666c78;
+  --accent:    #b9781a;
+  /* Dark ink instead of white: white on this amber measured 3.6:1, under
+     the AA 4.5:1 the primary button's 12.5px text needs; this ink passes. */
+  --accent-ink:#150e02;
+  --accent-text: #8f5a10;
+  --accent-soft: rgba(185,120,26,.12);
+  /* Darker green than the old #1f9d62: pill text on the 12% soft fill
+     measured 3.0:1; this passes 4.5:1 at 11px. */
+  --ok:        #156d43;
+  --ok-soft:   rgba(31,157,98,.12);
+  /* Darker red than the old #d9453a for the same reason as --ok above. */
+  --rec:       #b32d23;
+  --rec-soft:  rgba(179,45,35,.12);
+  /* M34: #d29922 measured 2.38:1 on the light surfaces; this is 5.6:1. */
+  --warn:      #8a5a00;
+  --warn-soft: rgba(138,90,0,.12);
+  --focus:     #3b6fe0;
+  --shadow:    0 1px 2px rgba(16,24,40,.06), 0 8px 24px rgba(16,24,40,.08);
+  --desktop:   radial-gradient(1200px 500px at 30% 0%,#dbe4f3 0%,#c7d2e6 55%,#aeb9cf 100%);
+  /* Widget mic puck: without these the light theme inherited the dark theme's
+     #e3a63f/#181410 pair, which washed out on white. */
+  --mic-amber: #b9781a;
+  --mic-icon-dark: #ffffff;
+}
+
+/* R-19: Windows high contrast. Box-shadows and backgrounds are replaced by
+   system colors, so focus and selection are drawn with outlines; only the
+   status indicators keep their own colors (their meaning is the color). */
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+  .pill, .pill .led { forced-color-adjust: none; }
+}

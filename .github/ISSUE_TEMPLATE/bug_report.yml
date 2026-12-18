@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a problem with Tamtama
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Tamtama version
+      description: The version shown in the control panel (Privacy & about page) or the installer filename.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the behavior you saw and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: The shortest sequence that reproduces the issue.
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: >-
+        Tamtama's own log (%APPDATA%\io.github.alighazwani.tamtama\logs\tamtama.log)
+        keeps transcripts and API keys out by design — but
+        anything you paste from elsewhere might carry secrets. Please redact
+        API keys, tokens and personal file paths before submitting.
+      render: shell
+    validations:
+      required: false

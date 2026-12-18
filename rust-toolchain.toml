@@ -1,0 +1,5 @@
+# M35: one pinned toolchain for local builds and the release build.
+# Raise it deliberately; the dependency graph needs 1.88 or newer.
+[toolchain]
+channel = "1.97.1"
+components = ["clippy", "rustfmt"]

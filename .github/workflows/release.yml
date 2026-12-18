@@ -1,0 +1,230 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  # ci.yml runs the same gates on every push and pull request; this tag
+  # workflow runs them again on the tagged commit. CodeQL runs from the
+  # repository's code scanning settings, not from a workflow file.
+  # Releases ship from the tip of main only: a v* tag pushed on any other
+  # commit (a feature branch, a fork's history, an older commit on main)
+  # stops here before anything is built.
+  on-main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Check the tagged commit is on main
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Tag $GITHUB_REF_NAME points at $GITHUB_SHA, which is not on main." >&2
+            exit 1
+          fi
+          # R-03: an older commit on main would ship code main has since fixed.
+          if [ "$GITHUB_SHA" != "$(git rev-parse origin/main)" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME points at $GITHUB_SHA, which is not the tip of main." >&2
+            exit 1
+          fi
+
+  # The build runs the repository's own code (npm scripts, build.rs), so it
+  # holds a read-only token; only the publish job below can write a release.
+  build:
+    needs: [on-main, cargo-audit, cargo-deny, secret-scan]
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    outputs:
+      sha256: ${{ steps.checksum.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          # F14: exact pin — matches package.json engines.
+          node-version: "22.22.2"
+          cache: npm
+
+      # B3: fail fast, before any build work, when the pushed tag is not
+      # "v" + the package.json version.
+      - name: Check tag matches package.json version
+        run: node scripts/check-release-tag.mjs
+
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch head, 2026-10-25
+        with:
+          components: clippy, rustfmt
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      # F13: exact pin — a floating PyPI install is an unverified supply-chain input.
+      - name: Install Pillow for icon pixel checks
+        run: python -m pip install --quiet pillow==12.3.0
+
+      # F16-27: the audit jobs (cargo-audit, cargo-deny, gitleaks) run as
+      # separate jobs below — a tag build must not ship with advisories or
+      # secrets un-re-checked.
+      - name: Lint
+        run: npm run lint
+
+      - name: JavaScript tests
+        run: npm run test:coverage
+
+      - name: npm audit
+        run: npm audit --audit-level=high
+
+      # The runner's own Microsoft Edge; no browser is downloaded.
+      - name: Accessibility tests
+        run: npm run test:e2e
+
+      # The cargo gates compile tauri::generate_context!,
+      # which needs the built (gitignored) frontend to exist.
+      - name: Build frontend for the Rust gates
+        run: npm run build
+
+      - name: Rust tests
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+
+      - name: Rust tests (release profile)
+        run: cargo test --locked --release --manifest-path src-tauri/Cargo.toml
+
+      # L29: the real Win32 clipboard path, which the unit tests stub out.
+      - name: Real clipboard smoke tests
+        env:
+          TAMTAMA_WIN32_SMOKE: "1"
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml win32_ -- --test-threads=1
+
+      - name: cargo fmt --check
+        run: cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+
+      - name: cargo clippy
+        run: cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+
+      - name: Build the NSIS installer
+        run: npm run tauri:build
+
+      # NOTE: the installer is not code-signed (no Authenticode certificate
+      # configured). Windows SmartScreen will warn on first run for every
+      # user until one is added -- see tauri.conf.json's bundle.windows
+      # section, where a `signCommand` belongs once a certificate exists.
+      # The published SHA-256 below is the only integrity check available
+      # to a user in the meantime.
+      - name: Compute installer checksum
+        id: checksum
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Fail loudly instead of silently checksumming an arbitrary first
+          # exe if a future config ever produces more than one bundle.
+          mapfile -t FILES < <(find src-tauri/target/release/bundle/nsis -maxdepth 1 -name "*-setup.exe")
+          if [ "${#FILES[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one NSIS installer, found ${#FILES[@]}: ${FILES[*]}" >&2
+            exit 1
+          fi
+          FILE="${FILES[0]}"
+          echo "path=$FILE" >> "$GITHUB_OUTPUT"
+          echo "sha256=$(sha256sum "$FILE" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the installer for the publish job
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: installer
+          path: ${{ steps.checksum.outputs.path }}
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: installer
+          path: installer
+
+      # The file is checked again after the hand-off between jobs.
+      - name: Verify the installer checksum
+        shell: bash
+        env:
+          EXPECTED: ${{ needs.build.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          mapfile -t FILES < <(find installer -maxdepth 1 -name "*-setup.exe")
+          if [ "${#FILES[@]}" -ne 1 ]; then
+            echo "::error::Expected exactly one installer, found ${#FILES[@]}" >&2
+            exit 1
+          fi
+          echo "$EXPECTED  ${FILES[0]}" | sha256sum -c -
+
+      # Draft first (F4-02): the installer is unsigned, so a human reviews
+      # the artifact + checksum + notes and presses Publish. Until then
+      # nothing is publicly listed under Releases, and `latest` cannot point
+      # at a tag nobody eyeballed.
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        with:
+          draft: true
+          files: installer/*-setup.exe
+          body: |
+            SHA-256: `${{ needs.build.outputs.sha256 }}`
+
+            This installer is not code-signed. Windows SmartScreen may warn
+            on first run — verify the checksum above matches the file you
+            downloaded before running it.
+
+  cargo-audit:
+    runs-on: ubuntu-latest
+    # Job-level permissions REPLACE the workflow-level set entirely. This
+    # action posts its result as a check run; with only the workflow-level
+    # contents: read in scope it died AFTER a clean audit with 'Resource not
+    # accessible by integration' (checks/runs#create-a-check-run).
+    permissions:
+      checks: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Audit Rust dependencies for known vulnerabilities
+        uses: rustsec/audit-check@858dc40f52ca2b8570b7a997c1c4e35c6fc9a432 # main (node24; v2.0.0 is node20)
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          # The lockfile lives beside the crate, not at the repo root; the
+          # action's default working-directory (.) made cargo audit look for
+          # ./Cargo.lock and fail with 'entity not found'.
+          working-directory: src-tauri
+
+  cargo-deny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: EmbarkStudios/cargo-deny-action@b66acf5e9fe20f8aba065be86778a8a4c846f902 # v2
+        with:
+          manifest-path: src-tauri/Cargo.toml
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      # gitleaks-action (the maintained wrapper) derives a BASE^..HEAD range
+      # from the push event and dies on a repository's very first push --
+      # 'fatal: ambiguous argument <root-commit>^..HEAD' -- because the root
+      # commit has no parent. Run the pinned binary directly against the full
+      # history instead (same engine, no event-derived ranges).
+      - name: Scan for committed secrets
+        run: |
+          set -euo pipefail
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tar.gz -C /usr/local/bin gitleaks
+          gitleaks git . --redact --verbose

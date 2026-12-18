@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="app-shell">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamtama</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M18 6h2M4 12h2M11 12h9M4 18h11M20 18h0"/><circle cx="15.5" cy="6" r="2"/><circle cx="8.5" cy="12" r="2"/><circle cx="17.5" cy="18" r="2"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2M7 9v6M11 5v14M15 8v8M19 11v2"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 7"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L19.5 10.5l-5.3 2.2L12 18l-2.2-5.3L4.5 10.5l5.3-2.2z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-kbd" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2M12 10v7M9 14l3 3 3-3"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="7" cy="6" r="3"/><circle cx="7" cy="18" r="3"/><path d="M9.5 8L20 18M9.5 16L20 6"/></symbol>
+  <symbol id="i-select" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M6.3 7.3a8 8 0 1 0 11.4 0"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M7.5 7.6C4.3 9.4 2 12 2 12s4 7 10 7c1.6 0 3-.4 4.3-1M12 5c6 0 10 7 10 7s-1 1.8-2.8 3.5"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+</svg>
+
+<div class="window">
+  <!-- Custom Frameless Titlebar -->
+  <!-- dir is pinned to ltr: the window controls are drawn by the OS frame
+       convention (minimise, maximise, close, left to right) and mirroring the
+       row in Arabic put Close where the user expects Minimise. -->
+  <div class="titlebar" dir="ltr" data-tauri-drag-region>
+    <div class="brand"><img class="title-mark" src="./app-icon.png" width="16" height="16" alt="">Tamtama</div>
+    <div class="win">
+      <button id="btn-win-min" aria-label="Minimize" data-i18n-aria="a11y.minimize"><svg class="icon" style="width:14px;height:14px"><use href="#i-min"/></svg></button>
+      <button id="btn-win-max" aria-label="Maximize" data-i18n-aria="a11y.maximize"><svg class="icon" style="width:12px;height:12px"><use href="#i-max"/></svg></button>
+      <button id="btn-win-close" aria-label="Close" data-i18n-aria="a11y.close"><svg class="icon" style="width:14px;height:14px"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+
+  <div class="body">
+    <!-- 224px Navigation Rail -->
+    <aside class="rail">
+      <div class="rail-header">
+        <div class="logo">
+          <div class="mark"><img src="./app-icon.png" width="30" height="30" alt=""></div>
+          <div><b data-i18n="app.name">Tamtama</b><small data-i18n="app.tagline">Speak. Get text.</small></div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Settings" data-i18n-aria="a11y.settingsNav" role="tablist">
+        <button data-page="overview" class="dash-nav-btn" aria-current="page" id="tab-btn-overview" role="tab" aria-controls="page-overview" aria-selected="true" tabindex="0">
+          <svg class="icon"><use href="#i-grid"/></svg><span data-i18n="dash.overview">Overview</span>
+        </button>
+        <button data-page="voice" class="dash-nav-btn" id="tab-btn-voice-ai" role="tab" aria-controls="page-voice" aria-selected="false" tabindex="-1">
+          <svg class="icon"><use href="#i-sliders"/></svg><span data-i18n="dash.voiceAi">Voice &amp; AI</span>
+        </button>
+        <button data-page="appearance" class="dash-nav-btn" id="tab-btn-appearance" role="tab" aria-controls="page-appearance" aria-selected="false" tabindex="-1">
+          <svg class="icon"><use href="#i-monitor"/></svg><span data-i18n="dash.appearance">Appearance</span>
+        </button>
+        <button data-page="about" class="dash-nav-btn" id="tab-btn-about" role="tab" aria-controls="page-about" aria-selected="false" tabindex="-1">
+          <svg class="icon"><use href="#i-shield"/></svg><span data-i18n="dash.about">Privacy &amp; about</span>
+        </button>
+      </nav>
+      <div class="rail-foot">
+        <div class="status-line" id="rail-status">
+          <span class="led" id="rail-status-led"></span>
+          <span id="rail-status-text" data-i18n="dash.shortcutActive">Shortcut active</span>
+          <button class="btn ghost btn-change-shortcut" id="rail-shortcut-change" style="display:none" data-i18n="dash.changeShortcut">Change</button>
+        </div>
+        <div class="rail-actions foot-ctl">
+          <button class="rail-ctl btn ghost icon-only" id="rail-theme-toggle" type="button" aria-label="Toggle theme" data-i18n-aria="a11y.toggleTheme"><svg class="icon" style="width:14px;height:14px"><use href="#i-moon"/></svg></button>
+          <div class="seg no-i18n" id="rail-lang-seg" role="group" aria-label="Interface language" data-i18n-aria="a11y.interfaceLanguage">
+            <button type="button" data-lang="ar" id="btn-lang-ar" aria-pressed="false" lang="ar" aria-label="العربية" data-i18n-aria="a11y.langArabic" title="العربية">ع</button>
+            <button type="button" data-lang="en" id="btn-lang-en" aria-pressed="true" lang="en" aria-label="EN, English" data-i18n-aria="a11y.langEnglish" title="English">EN</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area (Max Width 800px) -->
+    <main class="main" id="main-content">
+
+      <!-- ===== PAGE 1: OVERVIEW ===== -->
+      <section class="page tab-pane" data-active id="page-overview" role="tabpanel" aria-labelledby="tab-btn-overview">
+        <div class="page-head">
+          <h1 data-i18n="dash.overview">Overview</h1>
+          <p id="overview-subtitle" data-i18n="dash.overviewSubtitle">Everything is connected. Press the shortcut anywhere and start speaking.</p>
+        </div>
+
+        <div class="group" style="margin-top:0">
+          <div class="group-title">
+            <h2 data-i18n="dash.pipeline">Pipeline</h2>
+            <span id="pipeline-status-text" data-i18n="dash.readyStandby">Ready · Standby</span>
+          </div>
+          <div class="card">
+            <div class="pipeline">
+              <div class="stage">
+                <div class="hd"><svg class="icon"><use href="#i-mic"/></svg><span data-i18n="dash.microphone">Microphone</span></div>
+                <div class="val" id="stage-mic-val" title="Default microphone" data-i18n="dash.defaultMic" data-i18n-title="dash.defaultMic">Default microphone</div>
+                <div class="sub"><span class="pill muted" id="stage-mic-pill"><i class="led"></i><span data-i18n="dash.micAllow">Allow microphone</span></span></div>
+              </div>
+              <div class="stage">
+                <div class="hd"><svg class="icon"><use href="#i-wave"/></svg><span data-i18n="dash.sttStatus">Speech (STT)</span></div>
+                <div class="val" id="stage-stt-val">—</div>
+                <div class="sub"><span class="pill muted" id="stage-stt-pill"><i class="led"></i><span data-i18n="dash.notReady">API Key Needed</span></span><span class="mono" id="stage-stt-latency" style="display:none"></span></div>
+              </div>
+              <div class="stage">
+                <div class="hd"><svg class="icon"><use href="#i-cpu"/></svg><span data-i18n="dash.llmStatus">Transform</span></div>
+                <div class="val" id="stage-text-val">—</div>
+                <div class="sub"><span class="pill muted" id="stage-text-pill"><i class="led"></i><span data-i18n="dash.notReady">API Key Needed</span></span><span class="mono" id="stage-text-latency" style="display:none"></span></div>
+              </div>
+              <div class="stage">
+                <div class="hd"><svg class="icon"><use href="#i-clip"/></svg><span data-i18n="dash.output">Output</span></div>
+                <div class="val" id="stage-output-val">Clipboard</div>
+                <div class="sub"><span class="pill muted" id="stage-output-pill"><i class="led"></i><span data-i18n="dash.autoCopyOff">Auto-copy off</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-title"><h2 data-i18n="dash.quickControls">Quick controls</h2></div>
+          <div class="card">
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="dash.pushToTalkShortcut">Push-to-talk shortcut</b>
+                <span data-i18n="dash.pushToTalkHelp">Works in any app while Tamtama runs in the tray.</span>
+              </div>
+              <div class="ctl">
+                <span class="kbd" id="overview-hotkey-kbd"><kbd>Win</kbd><kbd>Alt</kbd><kbd>Space</kbd></span>
+                <button class="btn" id="btn-change-hotkey" data-i18n="dash.changeShortcut">Change</button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="dash.floatingWidget">Floating widget</b>
+                <span data-i18n="dash.floatingWidgetHelp">Small button that stays on top of other windows.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="true" id="sw-overview-widget" aria-label="Show floating widget" data-i18n-aria="a11y.showFloatingWidget"></button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="dash.micCheck">Microphone check</b>
+                <span data-i18n="dash.micCheckHelp">Speak for a second. The bars should move.</span>
+              </div>
+              <div class="ctl">
+                <div class="meter" id="overview-mic-meter" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <button class="btn" id="btn-mic-tester-toggle" data-i18n="dash.testMic">Test mic</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-title">
+            <h2 data-i18n="dash.recent">Recent</h2>
+            <button type="button" class="btn-clear-recents" id="btn-clear-recents" data-i18n="dash.clearRecents">Clear</button>
+          </div>
+          <div class="card" id="recent-container">
+            <div class="empty" id="recent-empty">
+              <b data-i18n="dash.noTranscriptions">No transcriptions yet</b>
+              <span data-i18n="dash.pressShortcut">Press</span> <span class="kbd" id="recent-empty-hotkey-kbd"><kbd>Win</kbd><kbd>Alt</kbd><kbd>Space</kbd></span> <span data-i18n="dash.andSaySomething">and say something. The result appears here.</span>
+            </div>
+            <div id="recent-list" style="display:none"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PAGE 2: VOICE & AI ===== -->
+      <section class="page tab-pane" id="page-voice" role="tabpanel" aria-labelledby="tab-btn-voice-ai">
+        <div class="page-head">
+          <h1 data-i18n="dash.voiceAi">Voice &amp; AI</h1>
+          <p data-i18n="set.aiDesc">Which services turn your voice into text, and what happens to that text.</p>
+        </div>
+
+        <!-- The "Advanced fields" switch is gone: the model/base-URL fields
+             are always part of the form. general.advancedFields (a brief
+             pre-release experiment) is stripped from old config files by
+             LEGACY_KEYS. -->
+        <div class="group" style="margin-top:0">
+            <div class="group-title">
+            <h2 data-i18n="set.stt">Speech to text</h2>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="mono" id="stt-latency-pill" style="font-size:var(--fs-xs);color:var(--text-3)"></span>
+              <span class="pill muted" id="stt-conn-pill"><i class="led"></i><span data-i18n="set.notConfigured">Not Configured</span></span>
+            </div>
+          </div>
+          <div class="card card-pad">
+            <div class="form-grid">
+              <div class="field">
+                <label for="cfg-stt-provider" data-i18n="set.provider">Provider</label>
+                <div class="select">
+                  <select id="cfg-stt-provider">
+                    <option value="groq">Groq</option>
+                    <option value="openai" data-i18n="set.providerOpenai">OpenAI (experimental)</option>
+                    <option value="openrouter" data-i18n="set.providerOpenrouter">OpenRouter (experimental)</option>
+                    <option value="mistral" data-i18n="set.providerMistral">Mistral (experimental)</option>
+                    <option value="cohere" data-i18n="set.providerCohere">Cohere Transcribe Arabic (experimental)</option>
+                    <option value="soniox">Soniox</option>
+                    <option value="deepgram" data-i18n="set.providerDeepgram">Deepgram (experimental)</option>
+                    <option value="openai-realtime" data-i18n="set.providerOpenaiRealtime">OpenAI Realtime (experimental)</option>
+                    <option value="elevenlabs" data-i18n="set.providerElevenlabs">ElevenLabs (experimental)</option>
+                    <option value="assemblyai" data-i18n="set.providerAssemblyai">AssemblyAI (experimental)</option>
+                    <option value="speechmatics" data-i18n="set.providerSpeechmatics">Speechmatics (experimental)</option>
+                    <option value="custom" data-i18n="set.providerCustom">Custom</option>
+                  </select>
+                  <svg class="icon"><use href="#i-chev"/></svg>
+                </div>
+                <div id="stt-experimental-note" class="hint warn" data-i18n="set.experimentalProviderNote" hidden>Experimental: not yet tested against this provider's live service. It may fail or behave differently.</div>
+                <div id="stt-provider-note" class="hint warn" hidden></div>
+              </div>
+              <div class="field">
+                <label for="cfg-stt-model" data-i18n="set.model">Model</label>
+                <div class="input">
+                  <input id="cfg-stt-model" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" list="cfg-stt-models-list" value="" placeholder="e.g. whisper-large-v3-turbo" data-i18n-placeholder="set.modelExampleStt">
+                  <datalist id="cfg-stt-models-list"></datalist>
+                </div>
+                <div id="stt-model-retire-note" class="hint warn" hidden></div>
+              </div>
+              <div class="field">
+                <label for="cfg-stt-url" data-i18n="set.baseUrl">Base URL</label>
+                <div class="input"><input id="cfg-stt-url" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" value="https://api.groq.com/openai/v1" placeholder="https://api.groq.com/openai/v1"></div>
+              </div>
+              <div class="field">
+                <label for="cfg-stt-key" data-i18n="set.apiKey">API key</label>
+                <div class="input">
+                  <input type="password" id="cfg-stt-key" aria-describedby="cfg-stt-key-note" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="gsk_...">
+                  <button type="button" class="btn-clear-key" data-target="cfg-stt-key" aria-label="Clear key" data-i18n-aria="a11y.clearKey" data-i18n-title="a11y.clearKey" title="Clear key">
+                    <svg class="icon" style="width:15px;height:15px"><use href="#i-x"/></svg>
+                  </button>
+                  <button type="button" class="btn-toggle-eye" data-target="cfg-stt-key" aria-label="Show key" data-i18n-aria="a11y.showKey">
+                    <svg class="icon" style="width:15px;height:15px"><use href="#i-eye"/></svg>
+                  </button>
+                </div>
+                <div class="hint" id="cfg-stt-key-note" data-i18n="set.dpapiNote">Stored encrypted with Windows DPAPI. Never leaves this PC except to the provider.</div>
+                <button type="button" class="key-page-link" id="btn-stt-key-page" data-slot="stt" data-i18n="set.getKey">Get an API key</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;align-items:center">
+              <button type="button" class="btn ghost" id="btn-test-stt" style="height:28px;padding:0 10px"><svg class="icon"><use href="#i-bolt"/></svg><span data-i18n="set.testStt">Test STT connection</span></button>
+              <span id="test-stt-status" role="status" aria-live="polite" style="color:var(--text-3)"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-title">
+            <h2 data-i18n="set.llm">Text transform</h2>
+            <div style="display:flex;gap:8px;align-items:center">
+              <span class="mono" id="text-latency-pill" style="font-size:var(--fs-xs);color:var(--text-3)"></span>
+              <span class="pill muted" id="text-conn-pill"><i class="led"></i><span data-i18n="set.notConfigured">Not Configured</span></span>
+            </div>
+          </div>
+          <div class="card card-pad">
+            <div class="form-grid">
+              <div class="field">
+                <label for="cfg-text-provider" data-i18n="set.provider">Provider</label>
+                <div class="select">
+                  <select id="cfg-text-provider">
+                    <option value="groq">Groq</option>
+                    <option value="openai">OpenAI</option>
+                    <option value="openrouter">OpenRouter</option>
+                    <option value="mistral">Mistral</option>
+                    <option value="deepseek">DeepSeek</option>
+                    <option value="custom" data-i18n="set.providerCustom">Custom</option>
+                  </select>
+                  <svg class="icon"><use href="#i-chev"/></svg>
+                </div>
+              </div>
+              <div class="field">
+                <label for="cfg-text-model" data-i18n="set.model">Model</label>
+                <div class="input">
+                  <input id="cfg-text-model" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" list="cfg-text-models-list" value="" placeholder="e.g. openai/gpt-oss-120b" data-i18n-placeholder="set.modelExampleText">
+                  <datalist id="cfg-text-models-list"></datalist>
+                </div>
+                <div id="text-model-retire-note" class="hint warn" hidden></div>
+              </div>
+              <div class="field">
+                <label for="cfg-text-url" data-i18n="set.baseUrl">Base URL</label>
+                <div class="input"><input id="cfg-text-url" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" value="https://api.groq.com/openai/v1" placeholder="https://api.groq.com/openai/v1"></div>
+              </div>
+              <div class="field">
+                <label for="cfg-text-key" data-i18n="set.apiKey">API key</label>
+                <div class="input">
+                  <input type="password" id="cfg-text-key" aria-describedby="cfg-text-key-note" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="gsk_...">
+                  <button type="button" class="btn-clear-key" data-target="cfg-text-key" aria-label="Clear key" data-i18n-aria="a11y.clearKey" data-i18n-title="a11y.clearKey" title="Clear key">
+                    <svg class="icon" style="width:15px;height:15px"><use href="#i-x"/></svg>
+                  </button>
+                  <button type="button" class="btn-toggle-eye" data-target="cfg-text-key" aria-label="Show key" data-i18n-aria="a11y.showKey">
+                    <svg class="icon" style="width:15px;height:15px"><use href="#i-eye"/></svg>
+                  </button>
+                </div>
+                <div class="hint" id="cfg-text-key-note" data-i18n="set.dpapiNote">Stored encrypted with Windows DPAPI. Never leaves this PC except to the provider.</div>
+                <button type="button" class="key-page-link" id="btn-text-key-page" data-slot="text" data-i18n="set.getKey">Get an API key</button>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:14px;align-items:center">
+              <button type="button" class="btn ghost" id="btn-test-text" style="height:28px;padding:0 10px"><svg class="icon"><use href="#i-bolt"/></svg><span data-i18n="set.testText">Test Text connection</span></button>
+              <span id="test-text-status" role="status" aria-live="polite" style="color:var(--text-3)"></span>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:16px;align-items:center">
+              <button class="btn" id="btn-test-connections"><svg class="icon"><use href="#i-bolt"/></svg><span data-i18n="set.testConnections">Test both connections</span></button>
+              <span id="test-connections-status" role="status" aria-live="polite" style="color:var(--text-3)"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-title"><h2 data-i18n="set.behavior">Behavior</h2></div>
+          <div class="card">
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="voice.spokenLanguage">Spoken language</b>
+                <span data-i18n="voice.spokenLanguageHelp">The language of the delivered text; a dictation in another language is translated into it.</span>
+                <span id="lang-streaming-warning" class="hint-warn" hidden></span>
+              </div>
+              <div class="ctl">
+                <div class="seg" id="seg-spoken-lang" role="group" aria-label="Spoken language" data-i18n-aria="voice.spokenLanguage">
+                  <button type="button" data-val="auto" aria-pressed="true" data-i18n="voice.langAuto">Auto</button>
+                  <button type="button" data-val="ar" aria-pressed="false" data-i18n="voice.langAr">Arabic</button>
+                  <button type="button" data-val="en" aria-pressed="false" data-i18n="voice.langEn">English</button>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="voice.defaultMode">Default mode</b>
+                <span data-i18n="voice.defaultModeHelp">What the transform step does with the transcript.</span>
+                <span id="mode-key-warning" class="hint-warn" hidden></span>
+              </div>
+              <div class="ctl">
+                <div class="seg" id="seg-default-mode" role="group" aria-label="Default mode" data-i18n-aria="voice.defaultMode">
+                  <button type="button" data-val="raw" aria-pressed="true" data-i18n="voice.modeRaw">As-is</button>
+                  <button type="button" data-val="rewrite" aria-pressed="false" data-i18n="voice.modeRewrite">Rewrite</button>
+                  <button type="button" data-val="tech" aria-pressed="false" data-i18n="voice.modeTech">Tech prompt</button>
+                  <button type="button" data-val="structured" aria-pressed="false" data-i18n="voice.modeStruct">Structured</button>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="set.recordButton">Shortcut: hold or toggle</b>
+                <span data-i18n="set.recordButtonHelp">Applies to the keyboard shortcut. Hold: release to stop. Toggle: press to start and again to stop. Clicking the on-screen record button always starts and stops.</span>
+              </div>
+              <div class="ctl">
+                <div class="seg" id="seg-record-mode" role="group" aria-label="Shortcut: hold or toggle" data-i18n-aria="set.recordButton">
+                  <button type="button" data-val="hold" aria-pressed="true" data-i18n="set.recordHold">Hold to Speak</button>
+                  <button type="button" data-val="toggle" aria-pressed="false" data-i18n="set.recordToggle">Click to Start / Stop</button>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="voice.autoStopToggle">Auto-stop on silence</b>
+                <span data-i18n="voice.autoStopHelp">Ends the recording automatically after the pause you set (3 seconds or more). The timer only starts once you have spoken, so it never cuts a take before the first word.</span>
+              </div>
+              <div class="ctl">
+                <input type="number" id="cfg-auto-stop-seconds" class="num-input" min="3" max="600" step="1" value="5" inputmode="numeric" aria-label="Seconds of silence before auto-stop" data-i18n-aria="a11y.autoStopSeconds">
+                <span class="unit" data-i18n="voice.autoStopUnit">sec</span>
+                <button class="switch" role="switch" aria-checked="true" id="sw-auto-stop" aria-label="Auto-stop on silence" data-i18n-aria="a11y.autoStop"></button>
+              </div>
+            </div>
+            <div class="row" id="row-stt-endpoint-profile">
+              <div class="lbl">
+                <b data-i18n="voice.endpointProfile">Streaming endpointing</b>
+                <span data-i18n="voice.endpointProfileHelp">Dictation waits longer on pauses (push-to-talk). Live captions split turns faster.</span>
+              </div>
+              <div class="ctl">
+                <div class="seg" id="seg-stt-endpoint-profile" role="group" aria-label="Streaming endpointing" data-i18n-aria="voice.endpointProfile">
+                  <button type="button" data-val="dictation" aria-pressed="true" data-i18n="voice.endpointDictation">Dictation</button>
+                  <button type="button" data-val="live" aria-pressed="false" data-i18n="voice.endpointLive">Live captions</button>
+                </div>
+              </div>
+            </div>
+            <div class="row" id="row-two-pass">
+              <div class="lbl">
+                <b data-i18n="voice.twoPassToggle">Two-pass language check</b>
+                <span data-i18n="voice.twoPassHelp">On mixed Arabic/English audio, a second pass double-checks the detected language before delivering. Costs one extra request per take.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="true" id="sw-two-pass" aria-label="Two-pass language check" data-i18n-aria="voice.twoPassToggle"></button>
+              </div>
+            </div>
+            <div class="row row-stack">
+              <div class="lbl">
+                <b data-i18n="voice.vocabulary">Technical terms</b>
+                <span id="vocab-provider-note" class="hint-warn" hidden></span>
+                <span data-i18n="voice.vocabularyHelp">Words you say often (names, HTML, API...). One per line. Helps the provider spell them right. The terms you use most are sent first, then your order: some providers take only the first 50 or 100, and Soniox bills for the whole list on every take.</span>
+              </div>
+              <textarea id="cfg-stt-vocabulary" class="vocab-input" rows="10" spellcheck="false" dir="auto" aria-label="Technical terms" data-i18n-aria="voice.vocabulary"></textarea>
+              <div class="ctl">
+                <span id="vocab-count" class="mono hint" aria-live="polite"></span>
+                <button type="button" class="btn ghost" id="btn-vocabulary-clear" style="height:28px;padding:0 10px" data-i18n="voice.vocabularyClear">Clear list</button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="dash.pushToTalkShortcut">Push-to-talk shortcut</b>
+                <span data-i18n="set.shortcutHelp">Click the field, then press the new combination.</span>
+              </div>
+              <div class="ctl">
+                <button class="btn" id="btn-recorder-hotkey" aria-live="polite"><svg class="icon"><use href="#i-kbd"/></svg><span class="mono" id="voice-hotkey-display">Win + Alt + Space</span></button>
+              </div>
+            </div>
+            <div class="row" id="command-hotkey-row">
+              <div class="lbl">
+                <b><span data-i18n="command.shortcut">Command shortcut</span> <span class="pill muted" data-i18n="appStyle.experimental">Experimental</span></b>
+                <span data-i18n="command.shortcutHelp">Select text in any app, hold this shortcut and say what to do with it, such as "make it shorter", "translate to English" or "what does this mean?". It uses the text model. Off until you set it.</span>
+                <span id="command-hotkey-health" class="hint-warn" hidden data-i18n="command.hotkeyBusy">Windows refused this shortcut. Another app may be using it.</span>
+              </div>
+              <div class="ctl">
+                <button class="btn" id="btn-recorder-command-hotkey" aria-live="polite"><svg class="icon"><use href="#i-kbd"/></svg><span class="mono" id="voice-command-hotkey-display">Off</span></button>
+                <button class="btn ghost" id="btn-clear-command-hotkey" hidden data-i18n="command.clear">Turn off</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group" id="corrections-group">
+          <div class="group-title">
+            <h2 data-i18n="repl.title">Corrections</h2>
+          </div>
+          <div class="card">
+            <div class="row row-stack">
+              <div class="lbl">
+                <b data-i18n="repl.rules">Replace what is heard</b>
+                <span data-i18n="repl.help">Fixes a word the provider keeps getting wrong, in every recording, before any rewrite. Whole words only; case does not matter. Saved as soon as you change it.</span>
+              </div>
+              <div class="repl-row repl-new">
+                <div class="input repl-input"><input id="repl-new-from" dir="auto" spellcheck="false" autocomplete="off" aria-label="Heard as" data-i18n-aria="repl.from" placeholder="Heard as" data-i18n-placeholder="repl.from"></div>
+                <span class="repl-arrow" aria-hidden="true">→</span>
+                <div class="input repl-input"><input id="repl-new-to" dir="auto" spellcheck="false" autocomplete="off" aria-label="Replace with" data-i18n-aria="repl.to" placeholder="Replace with" data-i18n-placeholder="repl.to"></div>
+                <button type="button" class="btn" id="btn-repl-add" data-i18n="repl.add">Add</button>
+              </div>
+              <div id="repl-list" class="repl-list"></div>
+              <span id="repl-empty" class="hint" data-i18n="repl.empty">No corrections yet.</span>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="repl.loose">Treat ى/ي and ة/ه as the same letter</b>
+                <span data-i18n="repl.looseHelp">Diacritics, tatweel and the forms of alef are always ignored.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="true" id="sw-repl-loose" aria-label="Treat ى/ي and ة/ه as the same letter" data-i18n-aria="repl.loose"></button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="repl.prefixes">Match after و ف ب ل ك and ال</b>
+                <span data-i18n="repl.prefixesHelp">An Arabic correction also applies when one of these is joined to the front of the word.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="false" id="sw-repl-prefixes" aria-label="Match after و ف ب ل ك and ال" data-i18n-aria="repl.prefixes"></button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="repl.vocabLlm">Send technical terms to the text model too</b>
+                <span data-i18n="repl.vocabLlmHelp">Rewrite, Technical and Structured then spell your terms as listed. Off by default: every text-model request carries the list and costs more.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="false" id="sw-vocab-llm" aria-label="Send technical terms to the text model too" data-i18n-aria="repl.vocabLlm"></button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b><span data-i18n="repl.autoLearn">Learn from my edits in other apps</span> <span class="pill muted" data-i18n="appStyle.experimental">Experimental</span></b>
+                <span data-i18n="repl.autoLearnHelp">After a paste, Tamtama reads that text field for up to 30 seconds. When you fix the same word twice, the fix becomes a correction. Never in password fields or terminals; nothing it reads is saved or sent, only the corrections it learns.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="false" id="sw-auto-learn" aria-label="Learn from my edits in other apps" data-i18n-aria="repl.autoLearn"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="savebar is-clean" id="savebar-voice">
+          <div class="msg"><span data-i18n="set.allSaved">All changes saved</span></div>
+          <button class="btn ghost btn-discard" data-i18n="set.discard" disabled hidden>Discard</button>
+          <button class="btn primary btn-save" data-i18n="set.save" disabled>Save changes</button>
+        </div>
+      </section>
+
+      <!-- ===== PAGE 3: APPEARANCE ===== -->
+      <section class="page tab-pane" id="page-appearance" role="tabpanel" aria-labelledby="tab-btn-appearance">
+        <div class="page-head">
+          <h1 data-i18n="dash.appearance">Appearance</h1>
+          <p data-i18n="set.appearanceSubtitle">How Tamtama looks and where it shows up. Every change here is saved as you make it.</p>
+        </div>
+
+        <div class="group" style="margin-top:0">
+          <div class="group-title"><h2 data-i18n="set.theme">Theme</h2></div>
+          <div class="card">
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="set.colorTheme">Color theme</b>
+                <span data-i18n="set.colorThemeHelp">System follows Windows settings.</span>
+              </div>
+              <div class="ctl tiles" id="theme-tiles">
+                <button class="tile" data-theme-val="system" aria-pressed="false"><div class="pv system"><i></i><i></i></div><span data-i18n="set.themeSystem">System</span></button>
+                <button class="tile" data-theme-val="light" aria-pressed="false"><div class="pv light"><i></i><i></i></div><span data-i18n="set.themeLight">Light</span></button>
+                <button class="tile" data-theme-val="dark" aria-pressed="true"><div class="pv dark"><i></i><i></i></div><span data-i18n="set.themeDark">Dark</span></button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="set.interfaceLanguage">Interface language</b>
+                <span data-i18n="set.interfaceLanguageHelp">Changes in every window at once. Spoken language is set in Voice &amp; AI.</span>
+              </div>
+              <div class="ctl">
+                <div class="select">
+                  <select id="cfg-locale-select" aria-label="Interface language" data-i18n-aria="set.interfaceLanguage">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
+                  </select>
+                  <svg class="icon"><use href="#i-chev"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="set.interfaceSize">Interface size</b>
+                <span data-i18n="set.interfaceSizeHelp">Scales the whole control panel — text, controls, and spacing. Useful on large or high-resolution screens.</span>
+              </div>
+              <div class="ctl">
+                <div class="select">
+                  <select id="cfg-ui-scale" aria-label="Interface size" data-i18n-aria="set.interfaceSize">
+                    <option value="0.8">80%</option>
+                    <option value="1">100%</option>
+                    <option value="1.1">110%</option>
+                    <option value="1.25">125%</option>
+                    <option value="1.5">150%</option>
+                    <option value="1.75">175%</option>
+                    <option value="2">200%</option>
+                  </select>
+                  <svg class="icon"><use href="#i-chev"/></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-title"><h2 data-i18n="set.system">System</h2></div>
+          <div class="card">
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="set.autoCopy">Copy result to clipboard</b>
+                <span data-i18n="set.autoCopyHelp">Happens the moment processing finishes.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="false" id="sw-auto-copy" aria-label="Auto-copy" data-i18n-aria="a11y.autoCopy"></button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="set.autoPaste">Paste into the active app</b>
+                <span data-i18n="set.autoPasteHelp">Inserts the result into the active app when processing finishes. On by default.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="true" id="sw-auto-paste" aria-label="Auto-paste" data-i18n-aria="a11y.autoPaste"></button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="set.autoEnter">Press Enter after dictation</b>
+                <span data-i18n="set.autoEnterHelp">Sends one Enter keystroke after the result is pasted, so chat messages submit themselves. Off by default.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="false" id="sw-auto-enter" aria-label="Auto-enter" data-i18n-aria="a11y.autoEnter"></button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="set.saveRecents">Keep recent dictations</b>
+                <span data-i18n="set.saveRecentsHelp">Saves each result on this PC so you can copy or correct it. Text going into a password field is not saved.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="true" id="sw-save-recents" aria-label="Keep recent dictations" data-i18n-aria="a11y.saveRecents"></button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="set.startWithWindows">Start with Windows</b>
+                <span data-i18n="set.startWithWindowsHelp">Starts in the tray without opening the control panel.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="true" id="sw-start-windows" aria-label="Start with Windows" data-i18n-aria="a11y.startWindows"></button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="dash.floatingWidget">Floating widget</b>
+                <span data-i18n="set.widgetHelp">Drag it anywhere. Position is remembered.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="true" id="sw-show-widget" aria-label="Show widget" data-i18n-aria="a11y.showWidget"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group" id="app-styles-group">
+          <div class="group-title">
+            <h2 data-i18n="appStyle.title">Style per app</h2>
+            <span class="pill muted" data-i18n="appStyle.experimental">Experimental</span>
+          </div>
+          <div class="card">
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="appStyle.enable">Match the writing style to the app</b>
+                <span data-i18n="appStyle.enableHelp">Shapes Rewrite and Technical only. When a recording starts, Tamtama reads the app's process name (never its title or contents) and uses the first rule that lists it. Off by default.</span>
+              </div>
+              <div class="ctl">
+                <button class="switch" role="switch" aria-checked="false" id="sw-app-styles" aria-label="Match the writing style to the app" data-i18n-aria="appStyle.enable"></button>
+              </div>
+            </div>
+            <div id="app-rules" class="app-rules"></div>
+            <div class="row">
+              <div class="ctl">
+                <button type="button" class="btn ghost" id="btn-app-rule-add" data-i18n="appStyle.add">Add rule</button>
+                <button type="button" class="btn ghost" id="btn-app-rules-reset" data-i18n="appStyle.reset">Restore default rules</button>
+              </div>
+            </div>
+            <datalist id="app-names-list"></datalist>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===== PAGE 4: PRIVACY & ABOUT ===== -->
+      <section class="page tab-pane" id="page-about" role="tabpanel" aria-labelledby="tab-btn-about">
+        <div class="page-head">
+          <h1 data-i18n="dash.privacyAndAbout">Privacy &amp; about</h1>
+          <p data-i18n="dash.aboutSubtitle">What leaves this computer, and what never does.</p>
+        </div>
+
+        <div class="group" style="margin-top:0">
+          <div class="group-title"><h2 data-i18n="dash.privacyTitle">Privacy &amp; Local Security</h2></div>
+          <div class="card card-pad prose">
+            <p><b style="color:var(--text);font-weight:500" data-i18n="dash.privacyAudioHead">Audio</b> <span data-i18n="dash.privacyAudioBody">is sent to the speech provider you chose — streamed live or uploaded when you stop, depending on the provider — and Tamtama never saves it to disk.</span></p>
+            <p><b style="color:var(--text);font-weight:500" data-i18n="dash.privacyKeysHead">API keys</b> <span data-i18n="dash.privacyKeysBody">are encrypted with Windows DPAPI and can only be read by your Windows account.</span></p>
+            <p><b style="color:var(--text);font-weight:500" data-i18n="dash.privacyTranscriptsHead">Transcripts</b> <span data-i18n="dash.privacyTranscriptsBody">the last 20 are kept on this computer, in the settings file, without audio. That list is never uploaded; the text of a take goes to your text provider only when a mode or translation needs it. Resetting settings or deleting that file clears it. You can turn saving off in Settings.</span></p>
+          </div>
+        </div>
+
+        <div class="group">
+          <div class="group-title"><h2 data-i18n="dash.aboutTitle">About</h2></div>
+          <div class="card">
+            <div class="row">
+              <dl class="meta lbl">
+                <dt data-i18n="dash.version">Version</dt><dd dir="ltr" class="mono">__APP_VERSION__ (build __APP_BUILD_DATE__)</dd>
+                <dt data-i18n="dash.runtime">Runtime</dt><dd class="mono" data-i18n="dash.runtimeValue">Windows desktop</dd>
+                <dt data-i18n="dash.license">License</dt><dd class="mono" data-i18n="dash.licenseValue">MIT — open source</dd>
+                <dt data-i18n="dash.thirdParty">Third-party</dt><dd data-i18n="dash.thirdPartyValue">All open source — see THIRD-PARTY-NOTICES.md beside the app</dd>
+              </dl>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="dash.updates">Updates</b>
+                <span data-i18n="dash.updatesHelp">Tamtama does not check for updates by itself. This opens the latest release on GitHub in your browser.</span>
+              </div>
+              <div class="ctl">
+                <button class="btn" id="btn-check-updates"><svg class="icon"><use href="#i-refresh"/></svg><span data-i18n="dash.checkUpdates">Check for updates</span></button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="dash.diagnostics">Diagnostics</b>
+                <span data-i18n="dash.diagnosticsHelp">Logs never include audio or transcripts.</span>
+              </div>
+              <div class="ctl">
+                <button class="btn" id="btn-open-logs"><svg class="icon"><use href="#i-folder"/></svg><span data-i18n="dash.openLogsFolder">Open logs folder</span></button>
+              </div>
+            </div>
+            <div class="row">
+              <div class="lbl">
+                <b data-i18n="set.resetDefaults">Reset to defaults</b>
+                <span data-i18n="set.resetDefaultsHelp">Restores every setting and deletes both stored API keys and the last 20 recents. This cannot be undone.</span>
+              </div>
+              <div class="ctl">
+                <button class="btn danger" id="btn-reset-settings"><svg class="icon"><use href="#i-refresh"/></svg><span data-i18n="set.resetDefaults">Reset to defaults</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- F16-57: the stack is NOT a live region -- each toast carries its own
+     role (error=alert, else status+polite). Two nested regions announced
+     every toast twice and downgraded the error role to polite. -->
+<div class="toast-stack" id="toast-stack"></div>
+
+<script type="module" src="./panel/main.js"></script>
+</body>
+</html>

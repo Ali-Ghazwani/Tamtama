@@ -1,0 +1,129 @@
+/* Pages, Cards, Grids */
+.page{display:none;padding-bottom:48px}
+.page:has(.savebar){padding-bottom:0}
+.page .savebar{padding-top:14px}
+.page > :not(.savebar){max-width:var(--content-w);margin-inline:auto}
+.page[data-active]{display:flex;flex-direction:column;align-items:center;min-height:100%}
+.page[data-active] > :not(.savebar){width:100%}
+.page-head{margin-bottom:24px}
+.page-head h1{margin:0;font-size:var(--fs-2xl);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.page-head p{margin:4px 0 0;color:var(--text-2)}
+.group{margin-top:28px}
+.group-title{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px}
+.group-title h2{margin:0;font-size:var(--fs-sm);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.group-title span{font-size:var(--fs-sm);color:var(--text-3)}
+html[lang="ar"] .group-title h2,[dir="rtl"] .group-title h2{letter-spacing:0;text-transform:none}
+.btn-clear-recents{min-height:24px;padding:2px 8px;border:0;border-radius:var(--r-sm);background:none;color:var(--text-2);font:inherit;font-size:var(--fs-sm);cursor:pointer}
+.btn-clear-recents:hover{background:var(--surface-2);color:var(--text)}
+
+.card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.row{display:flex;align-items:center;gap:16px;padding:14px 18px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .lbl{flex:1;min-width:0}
+.row .lbl b{display:block;font-weight:500}
+.row .lbl span{display:block;color:var(--text-2);font-size:var(--fs-sm);margin-top:1px}
+.row .lbl .hint-warn{color:var(--warn,#d29922)}
+.row .ctl{display:flex;align-items:center;gap:10px;flex:none}
+.row.row-stack{flex-direction:column;align-items:stretch;gap:10px}
+.row.row-stack .ctl{justify-content:flex-end}
+.vocab-input{width:100%;min-height:96px;resize:vertical;padding:8px 10px;border:1px solid var(--control-border);border-radius:var(--r-md);background:var(--surface-3);color:var(--text);font-family:var(--font-mono);font-size:var(--fs-sm);line-height:1.5;unicode-bidi:plaintext}
+.vocab-input:focus-visible{border-color:var(--focus);outline:2px solid var(--focus);outline-offset:1px}
+.card-pad{padding:18px}
+
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:4px 0}
+.stage{padding:16px 18px;position:relative;min-width:0}
+.stage + .stage{border-inline-start:1px solid var(--line)}
+.stage + .stage::before{
+  content:"";position:absolute;inset-inline-start:-6px;top:26px;width:11px;height:11px;border-radius:50%;
+  background:var(--surface-2);border:1px solid var(--line-2);
+}
+.stage .hd{display:flex;align-items:center;gap:8px;color:var(--text-2);font-size:var(--fs-sm);font-weight:500;margin-bottom:10px}
+.stage .hd .icon{width:15px;height:15px;color:var(--text-3)}
+.stage .val{line-height:1.8;unicode-bidi:plaintext;font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stage .sub{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:var(--fs-xs);color:var(--text-3)}
+.stage .sub .mono{font-size:var(--fs-xs)}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.form-grid .span{grid-column:1/-1}
+
+/* recent transcript items */
+.r-item{align-items:flex-start}
+.r-txt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;unicode-bidi:plaintext}
+.r-meta{display:flex;gap:6px;font-size:var(--fs-sm);color:var(--text-3);margin-top:2px}
+.r-copy{width:24px;height:24px;border-radius:6px;display:grid;place-items:center;color:var(--text-3);border:0;background:none;cursor:pointer}
+.r-copy:hover{background:var(--surface-3);color:var(--text)}
+.r-copy .icon{width:14px;height:14px}
+/* in-app correction: Correct button, inline editor, vocabulary chips.
+   Logical properties only, so the same rules hold in RTL. */
+.r-actions{display:flex;align-items:center;gap:6px;flex:none}
+.r-correct{height:24px;padding:0 8px;border-radius:6px;border:0;background:none;color:var(--text-3);font-size:var(--fs-sm);font-weight:500;cursor:pointer}
+.r-correct:hover{background:var(--surface-3);color:var(--text)}
+.r-correct:disabled{opacity:.5;cursor:default}
+.r-editor{display:flex;flex-direction:column;gap:8px}
+.r-edit-input{width:100%;box-sizing:border-box;min-height:64px;resize:vertical;padding:8px 10px;border-radius:var(--r-md);border:1px solid var(--control-border);background:var(--surface-3);color:var(--text);font:inherit;font-size:var(--fs-md);unicode-bidi:plaintext}
+.r-edit-input:focus-visible{border-color:var(--focus);outline:2px solid var(--focus);outline-offset:1px}
+.r-edit-actions{display:flex;gap:8px;justify-content:flex-start}
+.r-terms{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-block-start:8px}
+.r-terms-lbl{font-size:var(--fs-sm);color:var(--text-2);margin-inline-end:2px}
+.r-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--surface-3);color:var(--text);font-size:var(--fs-sm);cursor:pointer}
+.r-chip input{margin:0;accent-color:var(--accent)}
+.r-chip-txt{unicode-bidi:plaintext}
+.r-chip:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.r-terms .btn{height:28px;padding:0 12px}
+
+/* empty state */
+.empty{padding:28px 18px;text-align:center;color:var(--text-2)}
+.empty b{display:block;color:var(--text);font-weight:500;margin-bottom:4px}
+.empty .kbd{margin:0 2px;vertical-align:middle}
+
+.prose p{margin:0 0 10px;color:var(--text-2)}
+.prose p:last-child{margin:0}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:var(--fs-sm)}
+.meta dt{color:var(--text-3);margin:0}.meta dd{margin:0;font-family:var(--font-mono);unicode-bidi:isolate;text-align:start}
+[dir="rtl"] .meta dd[dir="ltr"]{text-align:end}
+
+@media (max-width: 1000px){
+  .pipeline{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .stage + .stage{border-inline-start:0}
+  .stage:nth-child(even){border-inline-start:1px solid var(--line)}
+  .stage:nth-child(n+3){border-block-start:1px solid var(--line)}
+  .stage + .stage::before{display:none}
+}
+
+/* Feature A: one rule per row: switch, apps, remove; then its three selects. */
+.app-rule-head{display:flex;align-items:center;gap:10px}
+.app-rule-head b{flex:1}
+.app-rule-apps{flex:1;min-width:0}
+.app-rule-apps input{width:100%}
+.app-rule-ctl{justify-content:flex-start;flex-wrap:wrap}
+.app-rules[data-off] .app-rule{opacity:.6}
+
+/* Feature B: one correction per row: switch, heard, arrow, replacement, remove. */
+.repl-list{display:flex;flex-direction:column;gap:8px}
+.repl-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.repl-input{flex:1 1 140px;min-width:0}
+.repl-input input{width:100%;unicode-bidi:plaintext}
+.repl-arrow{color:var(--text-2)}
+[dir="rtl"] .repl-arrow{transform:scaleX(-1)}
+
+/* R-18: below 640 CSS px a row's control goes under its label. */
+@media (max-width: 640px){
+  .row{flex-wrap:wrap}
+  .row .lbl{flex-basis:100%}
+  .row .ctl{flex-wrap:wrap}
+  .pipeline{grid-template-columns:1fr}
+  .stage:nth-child(even){border-inline-start:0}
+  .stage + .stage{border-block-start:1px solid var(--line)}
+}
+
+/* Model and Base URL, revealed by the Advanced fields switch on Voice & AI.
+   Hidden by default: the provider preset fills both in correctly, and showing
+   them made the first-run page look like it needed six values instead of two. */
+/* The advanced-fields view toggle is gone; the model/base-URL
+   fields are always part of the Voice & AI form. */
+
+/* R-19: high contrast drops the card backgrounds that set groups apart. */
+@media (forced-colors: active) {
+  .group, .card, .stage { border: 1px solid CanvasText; }
+}

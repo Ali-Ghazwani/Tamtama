@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Placeholder, grants nothing. Per-window permissions live in main.json, widget.json and menu.json.",
+  "windows": [],
+  "permissions": []
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "why": "plain text is untouched",
+    "in": "Hello, world.",
+    "out": "Hello, world."
+  },
+  {
+    "why": "line breaks normalise, tab stays",
+    "in": "a\r\nb\rc\td",
+    "out": "a\nb\nc\td"
+  },
+  {
+    "why": "C0/C1 controls go",
+    "in": "a\u0000b\u001bc\u007fd\u0085e\u009ff",
+    "out": "abcdef"
+  },
+  {
+    "why": "bidi overrides, isolates, line separators and tags go",
+    "in": "a\u202eb\u2066c\u2069d\udb40\udc41e\u2028f\u2029g",
+    "out": "abcdefg"
+  },
+  {
+    "why": "zero-width space, word joiner, BOM, soft hyphen and invisible operators go",
+    "in": "p\u200ba\u2060s\ufeffs\u00adw\u2062o\u2064rd",
+    "out": "password"
+  },
+  {
+    "why": "fillers and format controls go",
+    "in": "a\u115fb\u3164c\uffa0d\u034fe\u17b4f\u180eg\ud82f\udca0h\ud834\udd73i\ufffbj",
+    "out": "abcdefghij"
+  },
+  {
+    "why": "variation selectors other than VS15/VS16 go",
+    "in": "a\ufe00b\udb40\udd00c",
+    "out": "abc"
+  },
+  {
+    "why": "a Persian ZWNJ between letters stays",
+    "in": "\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645",
+    "out": "\u0645\u06cc\u200c\u062e\u0648\u0627\u0647\u0645"
+  },
+  {
+    "why": "a joiner between ASCII letters goes",
+    "in": "r\u200dm \u200c-rf",
+    "out": "rm -rf"
+  },
+  {
+    "why": "a joiner at the edges or beside a space goes",
+    "in": "\u200d\u0628 \u200d\u0628\u200d",
+    "out": "\u0628 \u0628"
+  },
+  {
+    "why": "an emoji family ZWJ sequence stays",
+    "in": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
+    "out": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67"
+  },
+  {
+    "why": "heart on fire keeps VS16 and the joiner after it",
+    "in": "\u2764\ufe0f\u200d\ud83d\udd25",
+    "out": "\u2764\ufe0f\u200d\ud83d\udd25"
+  },
+  {
+    "why": "a run of joiners collapses to one",
+    "in": "\u0628\u200d\u200d\u200d\u0628",
+    "out": "\u0628\u200d\u0628"
+  },
+  {
+    "why": "a keycap keeps its selector",
+    "in": "1\ufe0f\u20e3 #\ufe0f\u20e3",
+    "out": "1\ufe0f\u20e3 #\ufe0f\u20e3"
+  },
+  {
+    "why": "a selector after an ASCII letter, at the start or repeated goes",
+    "in": "\ufe0fa\ufe0f \u2764\ufe0f\ufe0f\ufe0e",
+    "out": "a \u2764\ufe0f"
+  },
+  {
+    "why": "one direction mark stays, a run collapses",
+    "in": "\u0645\u200f\u200f\u200e\u061c 1",
+    "out": "\u0645\u200f 1"
+  },
+  {
+    "why": "Arabic text with digits is untouched",
+    "in": "\u0645\u0631\u062d\u0628\u0627 123",
+    "out": "\u0645\u0631\u062d\u0628\u0627 123"
+  },
+  {
+    "why": "the replacement character stays",
+    "in": "a\ufffdb",
+    "out": "a\ufffdb"
+  }
+]

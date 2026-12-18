@@ -1,0 +1,15 @@
+# cargo-audit reads this file (the release workflow runs it with working-directory src-tauri);
+# it does not read deny.toml. These two moved here from deny.toml, where the
+# x86_64-pc-windows-msvc target filter never matched them and cargo-deny
+# warned "advisory was not encountered" on every run.
+#
+# Both are informational (unmaintained/unsound) and neither is compiled into
+# the shipped Windows binary. Chain for both (`cargo tree -i <crate> --target
+# all`): tauri -> tray-icon -> libappindicator -> gtk -> glib; the
+# x86_64-pc-windows-msvc query prints nothing.
+# - proc-macro-error RUSTSEC-2024-0370: unmaintained, build-time only.
+# - glib 0.18.5 RUSTSEC-2024-0429: unsound, patched in 0.20.0.
+# reviewed: 2026-09-24 -- both still Linux-graph-only.
+
+[advisories]
+ignore = ["RUSTSEC-2024-0370", "RUSTSEC-2024-0429"]

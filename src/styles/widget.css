@@ -1,0 +1,621 @@
+/* Floating Widget Styles */
+body.widget-body {
+  background: transparent !important;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.w {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  border-radius: var(--r-pill);
+  background: #15181e;
+  border: 1px solid #2c323d;
+  color: #e8eaee;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  gap: 2px;
+  padding: 0 4px;
+  -webkit-app-region: drag;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+[data-theme="light"] .w {
+  background: #ffffff;
+  border-color: #d7dce4;
+  color: #171a20;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.22);
+}
+
+/* Light pill: white-on-white hover is invisible and #8b929e fails on
+   the light capsule; mirror the manual overrides used above. */
+[data-theme="light"] .w .ib:hover { background: rgba(0, 0, 0, 0.06); }
+[data-theme="light"] .capsule-cancel-btn { color: #5b6472; }
+
+/* Only the idle circle has a fixed width. Every other state sizes itself from
+   its contents, as the spec does; the hard-coded widths clipped the expanded
+   dock, whose intrinsic width is 294px. */
+.w.idle {
+  width: 44px;
+  justify-content: center;
+  padding: 0;
+}
+
+.w .ib {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  opacity: 0.85;
+  transition: background var(--t), opacity var(--t);
+  -webkit-app-region: no-drag;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+  flex: none;
+}
+
+.w .ib:hover {
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 1;
+}
+
+.w .ib:active {
+  transform: scale(0.94);
+  opacity: 0.9;
+}
+
+.w .ib:focus-visible {
+  border-radius: 50% !important;
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 1px !important;
+}
+
+.w .ib.mic:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+  opacity: 1;
+}
+
+.w .ib.stop:hover {
+  background: var(--rec);
+  filter: brightness(1.08);
+  opacity: 1;
+}
+
+.w .ib[aria-pressed="true"]:hover,
+.w .ib[aria-checked="true"]:hover {
+  background: var(--accent-soft);
+  filter: brightness(1.08);
+  opacity: 1;
+}
+
+.w .ib .icon {
+  width: 17px;
+  height: 17px;
+}
+
+.w .ib.mic {
+  background: var(--accent);
+  color: var(--accent-ink);
+  opacity: 1;
+}
+
+.w .ib.mic.rec,
+.w.recording .ib.mic {
+  background: var(--rec);
+  color: #ffffff;
+}
+
+.w .ib.mic .icon {
+  stroke-width: 2;
+}
+
+.w .ib.stop {
+  background: var(--rec);
+  color: #ffffff;
+  opacity: 1;
+}
+
+.w .ib.stop .icon {
+  width: 12px;
+  height: 12px;
+  fill: #ffffff;
+  stroke: none;
+}
+
+.w .ib[aria-pressed="true"],
+.w .ib[aria-checked="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  opacity: 1;
+}
+
+.w .sep {
+  width: 1px;
+  height: 20px;
+  background: #2c323d;
+  margin: 0 4px;
+  flex: none;
+}
+
+[data-theme="light"] .w .sep {
+  background: #d7dce4;
+}
+
+/* Recording discard X — scoped to the recording pill only.
+   #proc-cancel-btn shares .capsule-cancel-btn and stays the round 36px control. */
+#capsule-cancel-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: #8b929e;
+  opacity: 1;
+}
+
+#capsule-cancel-btn:hover {
+  background: rgba(239, 90, 78, 0.14);
+  color: var(--rec);
+}
+
+#capsule-cancel-btn:active {
+  transform: scale(0.9);
+}
+
+#capsule-cancel-btn:focus-visible {
+  border-radius: 10px !important;
+}
+
+/* Auto-Enter quick toggle — same box as the discard X. Off it reads
+   as a quiet grey control; aria-pressed=true picks up the accent pattern the
+   ring's pressed buttons use. Disabled in copy-only mode: with auto-paste off
+   nothing is delivered, so Enter could never fire and the toggle would lie. */
+#capsule-enter-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: #8b929e;
+  opacity: 1;
+}
+
+#capsule-enter-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+#capsule-enter-btn:active {
+  transform: scale(0.9);
+}
+
+#capsule-enter-btn:focus-visible {
+  border-radius: 10px !important;
+}
+
+#capsule-enter-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+#capsule-enter-btn[aria-pressed="true"]:hover {
+  filter: brightness(1.08);
+}
+
+/* 4.7: the return arrow points back to the line start, the right in RTL. */
+[dir="rtl"] #capsule-enter-btn .icon {
+  transform: scaleX(-1);
+}
+
+#capsule-enter-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: none;
+}
+
+[data-theme="light"] #capsule-enter-btn {
+  color: #5b6472;
+}
+
+[data-theme="light"] #capsule-enter-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.w .timer {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 0 6px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.w .timer .led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rec);
+  animation: blink 1s steps(2) infinite;
+}
+
+.w .txt {
+  font-size: 13px;
+  padding: 0 10px 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.w .txt.ok {
+  color: var(--ok);
+}
+
+.w .txt.err {
+  color: var(--rec);
+}
+
+.w.err .spin {
+  display: none;
+}
+
+.w .check {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ok-soft);
+  color: var(--ok);
+  flex: none;
+}
+
+.wave {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+  padding: 0 8px;
+  flex: none;
+}
+
+.wave i {
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+  height: 22px;
+  transform: scaleY(0.27);
+  transform-origin: center;
+  animation: wave 1.1s ease-in-out infinite;
+  display: inline-block;
+  will-change: transform;
+}
+
+.wave i:nth-child(2) { animation-delay: -0.9s; }
+.wave i:nth-child(3) { animation-delay: -0.7s; }
+.wave i:nth-child(4) { animation-delay: -0.5s; }
+.wave i:nth-child(5) { animation-delay: -0.3s; }
+.wave i:nth-child(6) { animation-delay: -0.1s; }
+.wave i:nth-child(7) { animation-delay: -0.6s; }
+.wave i:nth-child(8) { animation-delay: -0.2s; }
+.wave i:nth-child(9) { animation-delay: -0.8s; }
+.wave i:nth-child(10) { animation-delay: -0.4s; }
+
+/* Toggled on #capsule-wave (widget.js) when there is no live audio to show
+   -- permission denied, or the take has already stopped. Freezes the bars at
+   rest instead of animating a level that no longer means anything. */
+.wave.paused i {
+  animation: none;
+  transform: scaleY(0.27);
+}
+
+.spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #2c323d;
+  border-top-color: var(--accent);
+  animation: spin 0.9s linear infinite;
+  margin: 0 4px 0 10px;
+  flex: none;
+}
+
+[data-theme="light"] .spin {
+  border-color: #d7dce4;
+  border-top-color: var(--accent);
+}
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.23); }
+  50% { transform: scaleY(1); }
+}
+
+/* ===== Mic ring =====
+   Radial replacement for the old hover-expand dock. Right-click or a
+   long-press blooms a disc of five buttons around the mic; a plain click
+   never opens it. Positions and timings below are the design's own pixel
+   values, honoured literally -- see the unpublished mic-ring design brief, steps 16-40. */
+
+.mic-ring {
+  /* `position:fixed` centres this on the viewport directly, rather than
+     relying on a flex parent. That was tried first (display:flex on body)
+     and it silently broke: a flex container with no explicit height grows
+     to fit its tallest child, and .mic-ring is 190px tall while the idle
+     window is only 68px -- so body grew to ~190px and the 68px window
+     showed only the sliver of the mic-btn that happened to fall in its
+     first 68px, not the centred circle. `position:fixed` has no such
+     content-driven sizing: it is always centred on the actual viewport,
+     whatever the window's current size is. */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 190px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-app-region: no-drag;
+}
+
+.mic-btn {
+  /* The design specifies a 60px circle with a 26px glyph. Both were reduced on
+     request: the 60px puck read as too heavy on screen. The glyph keeps the
+     same 0.37 proportion the smaller circle was chosen against. Idle
+     visibility was later raised: the original 10% fill / 20% border /
+     0.55 opacity melted the circle into dark desktops (and light ones too). */
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--mic-amber) 45%, transparent);
+  cursor: pointer;
+  box-shadow: none;
+  background: color-mix(in srgb, var(--mic-amber) 16%, transparent);
+  color: var(--mic-amber);
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  transition: background var(--t), border-color var(--t), color var(--t),
+    opacity var(--t), transform var(--t), box-shadow var(--t);
+  -webkit-app-region: no-drag;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+/* 44px press target without growing the visible circle */
+.mic-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+}
+
+.mic-btn:hover,
+.mic-btn:focus-visible {
+  background: var(--mic-amber);
+  border-color: var(--mic-amber);
+  color: var(--mic-icon-dark);
+  opacity: 1;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--mic-amber) 12%, transparent);
+}
+
+.mic-btn:focus-visible {
+  outline: 2px solid var(--mic-amber);
+  outline-offset: 4px;
+}
+
+.mic-btn:active {
+  transform: scale(0.94);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mic-amber) 10%, transparent);
+}
+
+.mic-btn.recording,
+.mic-btn.rec {
+  background: var(--rec);
+  border-color: var(--rec);
+  color: #fff;
+  opacity: 1;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.mic-btn .icon {
+  width: 12px;
+  height: 12px;
+  stroke-width: 2;
+}
+
+/* #widget-dock carries display:contents (styles.css), so this element
+   generates no box: only pointer-events is meaningful here, inherited
+   by the ring buttons. Box styling on this element is dead. */
+.ring {
+  pointer-events: none;
+}
+.mic-ring.open .ring {
+  pointer-events: auto;
+}
+
+.ring-btn {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: var(--t);
+  -webkit-app-region: no-drag;
+  visibility: hidden;
+}
+
+.mic-ring.open .ring-btn {
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+}
+
+/* Staggered fade-in, 30/60/90/120/150ms. Per-class rather than :nth-of-type:
+   the four mode buttons sit inside a role="radiogroup" wrapper, which would
+   throw off :nth-of-type's count within that wrapper. */
+.mic-ring.open .b-top { transition-delay: 30ms; }
+.mic-ring.open .b-right { transition-delay: 60ms; }
+.mic-ring.open .b-left { transition-delay: 90ms; }
+.mic-ring.open .b-bl { transition-delay: 120ms; }
+.mic-ring.open .b-br { transition-delay: 150ms; }
+
+.ring-btn:hover,
+.ring-btn:focus-visible {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.ring-btn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.ring-btn[aria-checked="true"],
+.ring-btn[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* A-031: a rephrase mode with no text key configured silently degrades to
+   verbatim — the small corner dot warns at selection time. */
+.ring-btn.needs-key::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 5px;
+  bottom: 5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warn, #d29922);
+}
+
+.ring-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* The enhance icon is the one filled shape in the set (a four-point spark);
+   the rest are stroked outlines -- the unpublished mic-ring design brief, step 32. */
+.b-right .icon {
+  fill: currentColor;
+  stroke: none;
+}
+
+.b-top { left: 76px; top: 10px; }
+.b-left { left: 13px; top: 56px; }
+.b-right { left: 139px; top: 56px; }
+.b-bl { left: 37px; top: 129px; }
+.b-br { left: 115px; top: 129px; }
+
+/* Custom tooltip pill -- native title= is deliberately never used on ring
+   buttons, so this is the only affordance naming each action. */
+.tip {
+  position: absolute;
+  white-space: nowrap;
+  /* F16-49: guard, not a live clip -- today's labels fit, but the pill is
+     nowrap inside a fixed ring window with overflow:hidden, so cap it and
+     ellipsize instead of clipping a longer (or translated) label silently. */
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  z-index: 5;
+  background: var(--surface-3);
+  border: 1px solid var(--line-2);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  font-family: var(--font-ui);
+  padding: 4px 11px;
+  border-radius: var(--r-pill);
+  opacity: 0;
+  transition: opacity var(--t), transform var(--t);
+}
+
+.ring-btn:hover .tip,
+.ring-btn:focus-visible .tip {
+  opacity: 1;
+}
+
+.b-top .tip { bottom: calc(100% + 7px); left: 50%; transform: translate(-50%, 4px); }
+.b-top:hover .tip, .b-top:focus-visible .tip { transform: translate(-50%, 0); }
+
+.b-left .tip { right: calc(100% + 7px); top: 50%; transform: translate(-4px, -50%); }
+.b-left:hover .tip, .b-left:focus-visible .tip { transform: translate(0, -50%); }
+
+.b-right .tip { left: calc(100% + 7px); top: 50%; transform: translate(4px, -50%); }
+.b-right:hover .tip, .b-right:focus-visible .tip { transform: translate(0, -50%); }
+
+.b-bl .tip, .b-br .tip { top: calc(100% + 7px); left: 50%; transform: translate(-50%, -4px); }
+.b-bl:hover .tip, .b-br:hover .tip,
+.b-bl:focus-visible .tip, .b-br:focus-visible .tip { transform: translate(-50%, 0); }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes blink {
+  50% { opacity: 0.2; }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave i { animation: none; transform: scaleY(0.55); }
+  .spin { animation: none; }
+  .w .timer .led { animation: none; }
+  .mic-btn.recording, .mic-btn.rec { animation: none; }
+  * { transition: none !important; }
+}
+
+/* RTL: the pill's asymmetric paddings are physical, so they need mirroring.
+   setLocale flips document.dir to rtl at runtime for an Arabic locale, and
+   this was the only stylesheet without any direction handling. */
+[dir="rtl"] .w .timer { padding: 0 8px 0 6px; }
+[dir="rtl"] .w .txt { padding: 0 4px 0 10px; }
+[dir="rtl"] .spin { margin: 0 10px 0 4px; }
+
+/* Layout wrappers only: these must not create a box, so their children stay
+   flex items of .w. Applying this to a control would erase its own box. */
+.w-group, .widget-capsule, .widget-dock {
+  display: contents;
+}
+
+/* These two are real controls, not wrappers; .w .ib defines their box. */
+.widget-circle-btn, .widget-icon-btn {
+  flex: none;
+}
+
+/* R-19: high contrast. The capsule and its round buttons are drawn by their
+   backgrounds alone; give them system-color edges and focus. The level bars
+   and the recording dot keep their colors (they are the state). */
+@media (forced-colors: active) {
+  .w { border: 1px solid CanvasText; }
+  .w .ib, .mic-btn, .ring-btn, #capsule-cancel-btn, #capsule-enter-btn { border: 1px solid ButtonText; }
+  .w .ib:focus-visible, .mic-btn:focus-visible, .ring-btn:focus-visible,
+  #capsule-cancel-btn:focus-visible, #capsule-enter-btn:focus-visible { outline: 2px solid Highlight !important; }
+  .w .ib[aria-pressed="true"], .w .ib[aria-checked="true"], .ring-btn[aria-pressed="true"] { outline: 2px solid Highlight; }
+  .wave i, .w .timer .led { forced-color-adjust: none; }
+}

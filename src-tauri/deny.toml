@@ -1,0 +1,57 @@
+# cargo-deny configuration. Run `cargo deny check --manifest-path src-tauri/Cargo.toml`.
+# See https://embarkstudios.github.io/cargo-deny/ for the full schema.
+
+[graph]
+# Tamtama ships Windows-only (see src-tauri/tauri.conf.json bundle.targets).
+# Restricting the graph to this target keeps Linux/macOS-only transitive
+# dependencies (GTK, D-Bus, CoreFoundation, ...) that Tauri pulls in for its
+# cross-platform tray/window backends out of every check below -- they are
+# never compiled into the shipped binary.
+targets = [{ triple = "x86_64-pc-windows-msvc" }]
+
+[advisories]
+db-path = "~/.cargo/advisory-db"
+db-urls = ["https://github.com/rustsec/advisory-db"]
+# A real vulnerability (not just "unmaintained") still fails the check --
+# this is the default and is left in place deliberately.
+yanked = "deny"
+ignore = [
+    # The unic-* family (RUSTSEC-2025-0075/0080/0081/0098/0100) is
+    # unmaintained, not vulnerable. It arrives transitively through Tauri's
+    # urlpattern dependency and is present even restricted to
+    # x86_64-pc-windows-msvc; there is no upstream replacement to move to
+    # yet, and it is never on the request/response path for anything this
+    # app sends over the network.
+    # reviewed: 2026-09-24 -- still transitive-only via urlpattern.
+    "RUSTSEC-2025-0075",
+    "RUSTSEC-2025-0080",
+    "RUSTSEC-2025-0081",
+    "RUSTSEC-2025-0098",
+    "RUSTSEC-2025-0100",
+]
+
+[licenses]
+version = 2
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "MIT-0",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+    "0BSD",
+]
+confidence-threshold = 0.8
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

@@ -1,0 +1,146 @@
+/* Window & Layout Shell */
+.window{
+  background:var(--surface); border:1px solid var(--line); border-radius:0;
+  box-shadow:none; overflow:hidden;
+  display:grid; grid-template-rows:40px 1fr; height:100%; width:100%;
+}
+.titlebar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-inline:14px 0;border-bottom:1px solid var(--line);
+  font-size:var(--fs-sm);color:var(--text-2);-webkit-app-region:drag;user-select:none;
+}
+.titlebar .brand{display:flex;align-items:center;gap:8px}
+.titlebar .title-mark{width:16px;height:16px;border-radius:4px;display:block;flex:none}
+.titlebar .win{display:flex;height:100%;-webkit-app-region:no-drag;margin-inline-start:auto}
+.titlebar .win button{width:46px;height:100%;color:var(--text-2);display:grid;place-items:center;border:0;background:none;cursor:pointer}
+.titlebar .win button:hover{background:var(--surface-3);color:var(--text)}
+.titlebar .win button:last-child:hover{background:var(--rec);color:#fff}
+
+.body{display:grid;grid-template-columns:var(--rail-w) 1fr;min-height:0}
+
+/* rail */
+.rail{
+  border-inline-end:1px solid var(--line);
+  background:var(--bg);
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  overflow:hidden;
+  padding:20px 12px 16px;
+  box-sizing:border-box;
+}
+[dir="rtl"] .rail{
+  border-inline-end:1px solid var(--line);
+}
+.rail-header{padding:0 0 16px;flex:none}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 20px;flex:none}
+.logo .mark{width:30px;height:30px;border-radius:8px;overflow:hidden;display:grid;place-items:center;flex:none;background:none}
+.logo .mark img{width:30px;height:30px;display:block}
+.logo b{font-weight:600;font-size:var(--fs-md);letter-spacing:-.01em}
+.logo small{display:block;color:var(--text-3);font-size:var(--fs-xs);line-height:1.2}
+.nav{display:flex;flex-direction:column;gap:2px;overflow-y:auto;flex:1}
+.nav button{
+  display:flex;align-items:center;gap:10px;width:100%;
+  padding:8px 10px;border-radius:var(--r-md);color:var(--text-2);
+  font-size:var(--fs-md);font-weight:500;text-align:start;position:relative;
+  transition:background var(--t),color var(--t);
+  cursor:pointer;border:0;background:none;
+}
+.nav button:hover{background:var(--surface-2);color:var(--text)}
+.nav button[aria-current="page"]{background:var(--surface-2);color:var(--text)}
+.nav button[aria-current="page"]::before{
+  content:"";position:absolute;inset-inline-start:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:var(--accent);
+}
+
+.rail-foot{
+  margin-block-start:auto;
+  padding-block-start:12px;
+  padding-inline:10px;
+  padding-block-end:0;
+  border-block-start:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:none;
+}
+.status-line{display:flex;align-items:center;gap:8px;color:var(--text-2);font-size:var(--fs-sm)}
+.status-line .kbd{margin-inline-start:auto}
+.status-line .led{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft);flex:none}
+.status-line.error .led{background:var(--rec);box-shadow:0 0 0 3px var(--rec-soft)}
+.status-line .btn-change-shortcut{
+  margin-inline-start:auto;
+  height:24px;
+  padding:0 8px;
+  font-size:var(--fs-xs);
+  border-radius:var(--r-sm);
+  background:var(--surface-3);
+  color:var(--text);
+  border:1px solid var(--line-2);
+}
+.rail-actions, .foot-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rail-actions .kbd, .foot-ctl .kbd{margin-inline-start:auto}
+.rail-ctl{width:28px;height:28px;border-radius:6px;border:1px solid var(--line-2);background:var(--surface-2);color:var(--text-2);display:grid;place-items:center;cursor:pointer;flex:none;font-size:var(--fs-xs);font-weight:600}
+.rail-ctl:hover{background:var(--surface-3);color:var(--text)}
+.foot-ctl .btn.icon-only{width:30px;height:30px}
+.foot-ctl .seg button{padding:3px 9px}
+
+/* main */
+.main{
+  overflow-y:auto;
+  min-height:0;
+  padding:32px 40px 0;
+  position:relative;
+}
+
+.savebar{
+  position:sticky;
+  inset-block-end:0;
+  margin-inline:-40px;
+  /* auto, not a fixed 32px: the bar has to be pushed to the bottom of a short
+     page as well as sit below a long one. A 32px value here was dead anyway --
+     it was overridden by this same property three lines later. */
+  margin-block-start:auto;
+  width:calc(100% + 80px);
+  padding-block:14px;
+  padding-inline:max(40px, calc((100% - var(--content-w)) / 2));
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(10px);
+  border-block-start:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  gap:12px;
+  z-index:10;
+  box-sizing:border-box;
+}
+.savebar .msg{flex:1;color:var(--text-2);font-size:var(--fs-sm);display:flex;align-items:center;gap:8px}
+.savebar .msg .led{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.savebar.is-clean .msg{color:var(--text-3)}
+.savebar.is-clean .msg .led{display:none}
+
+/* R-18: below 1000 CSS px (a narrow window, or a large Interface size) the
+   rail becomes a top bar and its pages a row that scrolls sideways. */
+@media (max-width: 1000px) {
+  .body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .rail {
+    height: auto;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rail-header{padding-bottom:8px}
+  .nav{flex-direction:row;flex:none;overflow-x:auto;overflow-y:hidden}
+  .nav button{flex:none;width:auto;white-space:nowrap}
+  .nav button[aria-current="page"]::before{display:none}
+  .logo{padding-bottom:8px}
+  .rail-foot{flex-direction:row;flex-wrap:wrap;align-items:center;margin-block-start:8px;padding-block-start:8px}
+}
+
+/* R-19: the current page is marked by a background and an accent bar, both
+   lost in high contrast; an outline marks it instead. */
+@media (forced-colors: active) {
+  .nav button[aria-current="page"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .rail, .savebar { border-color: CanvasText; }
+  .status-line .led, .savebar .msg .led { forced-color-adjust: none; }
+}

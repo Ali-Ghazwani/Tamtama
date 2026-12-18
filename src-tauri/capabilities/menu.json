@@ -1,0 +1,24 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "menu-window",
+  "description": "Tray menu webview. Must not receive inject_*/transcribe/update-config. Denied raw event emission; reaches widget behaviour only through the scoped menu-* commands.",
+  "windows": ["menu"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:event:deny-emit",
+    "core:event:deny-emit-to",
+    "allow-get-config",
+    "allow-is-widget-visible",
+    "allow-write-clipboard",
+    "allow-show-main",
+    "allow-hide-widget",
+    "allow-show-widget",
+    "allow-hide-menu",
+    "allow-exit-app",
+    "allow-menu-toggle-record",
+    "allow-menu-cancel-take",
+    "allow-menu-set-mode",
+    "allow-menu-reset-widget-position"
+  ]
+}

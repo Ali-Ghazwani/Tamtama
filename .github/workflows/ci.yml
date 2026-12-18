@@ -1,0 +1,110 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The same gates as release.yml's build job, without the installer.
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          # Matches package.json engines and release.yml.
+          node-version: "22.22.2"
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable branch head, 2026-10-25
+        with:
+          components: clippy, rustfmt
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Install Pillow for icon pixel checks
+        run: python -m pip install --quiet pillow==12.3.0
+
+      - name: Lint
+        run: npm run lint
+
+      - name: JavaScript tests
+        run: npm run test:coverage
+
+      - name: npm audit
+        run: npm audit --audit-level=high
+
+      # The runner's own Microsoft Edge; no browser is downloaded.
+      - name: Accessibility tests
+        run: npm run test:e2e
+
+      # The cargo gates compile tauri::generate_context!,
+      # which needs the built (gitignored) frontend to exist.
+      - name: Build frontend for the Rust gates
+        run: npm run build
+
+      - name: Rust tests
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+
+      - name: Rust tests (release profile)
+        run: cargo test --locked --release --manifest-path src-tauri/Cargo.toml
+
+      # L29: the real Win32 clipboard path, which the unit tests stub out.
+      - name: Real clipboard smoke tests
+        env:
+          TAMTAMA_WIN32_SMOKE: "1"
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml win32_ -- --test-threads=1
+
+      - name: cargo fmt --check
+        run: cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+
+      - name: cargo clippy
+        run: cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+
+  cargo-audit:
+    runs-on: ubuntu-latest
+    # Job-level permissions replace the workflow-level set; the action posts
+    # its result as a check run.
+    permissions:
+      checks: write
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Audit Rust dependencies for known vulnerabilities
+        uses: rustsec/audit-check@858dc40f52ca2b8570b7a997c1c4e35c6fc9a432 # main (node24; v2.0.0 is node20)
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          working-directory: src-tauri
+
+  cargo-deny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: EmbarkStudios/cargo-deny-action@b66acf5e9fe20f8aba065be86778a8a4c846f902 # v2
+        with:
+          manifest-path: src-tauri/Cargo.toml
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      # The pinned gitleaks binary, as in release.yml.
+      - name: Scan for committed secrets
+        run: |
+          set -euo pipefail
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz" -o /tmp/gitleaks.tar.gz
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tar.gz -C /usr/local/bin gitleaks
+          gitleaks git . --redact --verbose

@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest an improvement to Tamtama
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the situation, not the solution. What do you do today, and what gets in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+      description: Your proposed behavior. Alternatives you considered are welcome.
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Apps, providers or languages involved. Do not paste API keys or dictated private text.
+    validations:
+      required: false

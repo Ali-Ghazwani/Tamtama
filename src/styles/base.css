@@ -1,0 +1,36 @@
+/* Base styles */
+@import './tokens.css';
+
+*{box-sizing:border-box}
+/* The UA's [hidden]{display:none} loses to any author `display` (.row, .btn,
+   .w ...), so `el.hidden = true` did not hide them. One global rule, here
+   because every window loads base.css. */
+[hidden]{display:none !important}
+/* Percentages, not vw/vh: they fill the window exactly at every Interface
+   size (a page zoom set in Rust, R-18). */
+html,body{margin:0;height:100%}
+body{
+  background:var(--bg); color:var(--text);
+  font:400 var(--fs-md)/1.5 var(--font-ui);
+  -webkit-font-smoothing:antialiased;
+  padding:0;
+  min-height:100%;
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+.mono{font-family:var(--font-mono);font-size:var(--fs-sm);letter-spacing:-.01em}
+.icon{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* scrollbars */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:var(--r-pill)}
+::-webkit-scrollbar-track{background:transparent}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
